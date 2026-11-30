@@ -20,14 +20,15 @@
   - Ken Burns lento;
   - a pantalla completa, siempre con `velo()` para que se lea el texto.
 
-## Zonas de pantalla (1080×1920)
+## Zonas de pantalla (diseñas en 1080×1920)
 | Zona | y |
 |---|---|
 | Titular (1–3 líneas) | 250–470 |
 | Pieza central | 480–1400 (tarjetas de x 60 a 1020) |
-| Mascota (si la hay) | esquinas: 860,330 arriba a la derecha · 170–300,1150–1385 abajo a la izquierda · borde derecho con `right: true` |
-| **Subtítulos** | **1590: la franja 1490–1660 siempre libre** |
-| Marca de agua | 1860 |
+| Mascota (si la hay) | esquinas: 860,345 arriba a la derecha · 170–300,1150–1385 abajo a la izquierda · borde derecho con `right: true` |
+| Nada tuyo | por debajo de 1480 |
+
+**Zona segura de Instagram (automática).** `escenas()` encaja todo en x 60–920 · y 260–1540 (escala 0,82), lo que Instagram no tapa (220 px arriba, 340 abajo, 140 a la derecha). En el vídeo final, los subtítulos quedan en y 1400 y la marca de agua en y 1505, centrada. Las fotos a pantalla completa y `velo()` no se encogen; para otros fondos a pantalla completa usa `lienzo(c, () => …)`. `zonaSegura(false)` lo desactiva (solo si el usuario lo pide).
 
 ## Ritmo
 - **Animaciones:** cada escena tiene **algo en movimiento todo el rato** (texto tecleado, barra que se llena, forma de onda, lupa que recorre, reloj que gira). Si no, parece una diapositiva.
@@ -40,7 +41,7 @@
 ## Errores que ya cometimos (y cómo se arreglaron)
 - **Píldoras del karaoke que se tocan.** El espacio entre palabras debe ser `tw(' ') + 22`. Ya está así en `karaoke()`.
 - **Una píldora del titular monta sobre la línea de arriba.** Usa `lh` de 1,24 o más, que es lo que hay por defecto.
-- **La mascota tapa el borde de una tarjeta o el terminal.** Baja la tarjeta o encoge la mascota. Su borde inferior debe quedar por encima de y 1490.
+- **La mascota tapa el borde de una tarjeta o el terminal.** Baja la tarjeta o encoge la mascota. Su borde inferior debe quedar por encima de y 1480.
 - **Algo importante que aparece justo antes del corte** (el móvil del resultado) apenas se ve. Haz que entre al menos 1 s antes del cambio de escena.
 - **Un texto que se teclea demasiado tarde** queda cortado al cambiar de escena. Empieza a teclear 0,2–0,3 s antes de la palabra.
 - **Fotos de 720 px a pantalla completa:** se aguantan con velo y Ken Burns. Para escenas de detalle usa cuadrícula (440×440).

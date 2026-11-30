@@ -10,4 +10,5 @@ ffmpeg -y -v error -i "_$N-mudo.mp4" -i audio/_mezcla.wav -map 0:v -map 1:a -c:v
 ffmpeg -y -v error -i "$N.mp4" -c:v libx264 -preset medium -crf 25 -maxrate 4M -bufsize 8M -c:a aac -b:a 128k -movflags +faststart "$N-movil.mp4"
 rm -f "_$N-mudo.mp4"
 LUFS=$(ffmpeg -nostats -i "$N.mp4" -af ebur128 -f null - 2>&1 | awk '/I:/{v=$2} END{print v}')
+ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,color_range,r_frame_rate -of compact=p=0:nk=1 "$N.mp4" | sed 's/^/  instagram: /'   # debe decir h264|1080|1920|yuv420p|tv|30/1 y aac
 echo "LISTO: $N.mp4 ($(du -h "$N.mp4" | cut -f1)) · $N-movil.mp4 ($(du -h "$N-movil.mp4" | cut -f1)) · ${DUR}s · volumen ${LUFS} LUFS (objetivo −14)"

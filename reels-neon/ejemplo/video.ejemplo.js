@@ -32,7 +32,7 @@ T.endc = VOEND + 0.25;
 // 0 · Gancho: «Este reel no lo edité yo. Lo hizo Claude Code, solo, de principio a fin.»
 function s0(c, t, K) { cover(c, K.images[F('escritorio')], 0, 0, W, H, 1.1 + 0.12 * clamp(t / B(1)), 0, -30);
   const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(4,11,22,0.9)'); g.addColorStop(0.3, 'rgba(4,11,22,0.35)'); g.addColorStop(0.62, 'rgba(4,11,22,0.4)'); g.addColorStop(1, 'rgba(4,11,22,0.95)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-  head(c, t, 0.08, [{ s: 'Este reel lo hizo' }, { s: 'Claude Code', pill: true, at: T.claude - 0.12 }], { y: 290, size: 82 });
+  head(c, t, -0.6, [{ s: 'Este reel lo hizo' }, { s: 'Claude Code', pill: true, at: T.claude - 0.12 }], { y: 290, size: 82 });
   const steps = ['Guion', 'Voz', 'Animación', 'Render'], cw = 222, gap = 10, x0 = 540 - (4 * cw + 3 * gap) / 2;
   steps.forEach((st, i) => { const at = lerp(T.solo - 0.1, T.fin, i / 3), p = ap(t, at, 0.3);
     pop(c, x0 + i * (cw + gap) + cw / 2, 1010, p, c2 => { glass(c2, -cw / 2, -40, cw, 80, { r: 40, gb: 26 }); check(c2, -cw / 2 + 36, 0, 17, ap(t, at + 0.12, 0.25)); tx(c2, st, -cw / 2 + 62, 10, 28, { w: 700 }); }); });
@@ -80,7 +80,7 @@ function s1(c, t, K) { head(c, t, B(1) + 0.05, [{ s: 'No es una' }, { s: 'planti
 const PROMPT = ['Hazme un reel sobre', 'el café de especialidad'];
 const SCRIPT = ['1 · Gancho: ¿por qué tu café sabe amargo?', '2 · El problema: agua y molienda', '3 · La solución, en tres pasos', '4 · Cierre: comenta CAFÉ'];
 function s2(c, t, K) { head(c, t, B(2) + 0.05, [{ s: 'Tú solo das' }, { s: 'el tema', pill: true, at: T.tema - 0.12 }], { y: 250, size: 80, x: 90, align: 'left' });
-  mascota(c, K, M('piensa'), 870, 320, 290, ap(t, B(2) + 0.3, 0.5), t);
+  mascota(c, K, M('piensa'), 870, 345, 290, ap(t, B(2) + 0.3, 0.5), t);
   rise(c, ap(t, B(2) + 0.1, 0.45), 70, c2 => { glass(c2, 60, 500, 960, 860);
     star(c2, 104, 548, 14, C.claude); tx(c2, 'Claude Code', 128, 557, 24, { f: MONO, w: 500, color: C.claude }); c2.fillStyle = rgba(C.blue, 0.15); c2.fillRect(62, 585, 956, 2);
     // el prompt
@@ -106,7 +106,7 @@ function s2(c, t, K) { head(c, t, B(2) + 0.05, [{ s: 'Tú solo das' }, { s: 'el 
 // 3 · «Genera la narración con mi voz clonada, y sincroniza cada animación con la palabra exacta.»
 const SYNC = (() => { const i0 = SC[3].words.findIndex(w => norm(w.w).startsWith('cada')); return SC[3].words.slice(i0 < 0 ? 0 : i0, (i0 < 0 ? 0 : i0) + 6).map(w => ({ w: w.w.replace(/[.,]/g, ''), s: B(3) + w.s })); })();
 function s3(c, t, K) { head(c, t, B(3) + 0.05, [{ s: 'Con mi voz' }, { s: 'clonada', pill: true, at: T.voz - 0.12 }], { y: 250, size: 80, x: 90, align: 'left' });
-  mascota(c, K, M('base'), 880, 320, 280, ap(t, B(3) + 0.3, 0.5), t);
+  mascota(c, K, M('base'), 880, 345, 280, ap(t, B(3) + 0.3, 0.5), t);
   rise(c, ap(t, B(3) + 0.1, 0.45), 70, c2 => { glass(c2, 60, 500, 960, 330); tx(c2, 'VOZ · RUBÉN · CLONADA', 100, 556, 22, { f: MONO, w: 500, color: C.blue });
     const act = 0.35 + 0.65 * clamp((t - B(3)) / 0.4) * (t < VOEND ? 1 : 0.2), ph = ((t - B(3)) * 0.22) % 1;
     for (let i = 0; i < 56; i++) { const x = 104 + i * 15.6, hh = (0.18 + 0.82 * Math.abs(Math.sin(i * 1.31 + t * 9) * Math.cos(i * 0.47 - t * 4.3))) * 100 * act, past = i / 56 < ph;
@@ -187,17 +187,17 @@ function s6(c, t, K) { head(c, t, B(6) + 0.05, [{ s: '¿Quieres' }, { s: 'hacerl
 const TOPICS = ['el café', 'tu negocio', 'la IA', 'lo que quieras'];
 function sInst(c, t, K) { const k = t >= B(9) ? 2 : t >= B(8) ? 1 : 0, doneInst = T.inst + 1.25;
   // pasos arriba
-  tx(c, 'INSTALACIÓN · 3 PASOS', 540, 150, 24, { f: MONO, w: 500, align: 'center', color: C.blue });
-  const xs = [220, 540, 860]; c.save(); c.strokeStyle = 'rgba(143,163,184,0.25)'; c.lineWidth = 6; c.beginPath(); c.moveTo(xs[0], 220); c.lineTo(xs[2], 220); c.stroke();
+  tx(c, 'INSTALACIÓN · 3 PASOS', 540, 205, 24, { f: MONO, w: 500, align: 'center', color: C.blue });
+  const xs = [220, 540, 860]; c.save(); c.strokeStyle = 'rgba(143,163,184,0.25)'; c.lineWidth = 6; c.beginPath(); c.moveTo(xs[0], 275); c.lineTo(xs[2], 275); c.stroke();
   const prog = clamp((k + (k === 1 ? clamp((t - B(8)) / (doneInst - B(8))) : k === 2 ? clamp((t - B(9)) / (T.quieras + 0.6 - B(9))) : 0)) / 2);
-  c.strokeStyle = C.blue; c.shadowColor = C.blue; c.shadowBlur = 16; c.beginPath(); c.moveTo(xs[0], 220); c.lineTo(lerp(xs[0], xs[2], prog), 220); c.stroke(); c.restore();
+  c.strokeStyle = C.blue; c.shadowColor = C.blue; c.shadowBlur = 16; c.beginPath(); c.moveTo(xs[0], 275); c.lineTo(lerp(xs[0], xs[2], prog), 275); c.stroke(); c.restore();
   STEPS.forEach((s, i) => { const done = i < k || (i === 2 && t > T.quieras + 0.6), act = i === k, x = xs[i];
-    c.save(); if (act || done) { c.shadowColor = done ? C.green : C.blue; c.shadowBlur = 26; } c.fillStyle = done ? C.green : act ? C.blue : '#0B1D33'; c.beginPath(); c.arc(x, 220, act ? 46 : 40, 0, 7); c.fill();
+    c.save(); if (act || done) { c.shadowColor = done ? C.green : C.blue; c.shadowBlur = 26; } c.fillStyle = done ? C.green : act ? C.blue : '#0B1D33'; c.beginPath(); c.arc(x, 275, act ? 46 : 40, 0, 7); c.fill();
     c.strokeStyle = act || done ? 'transparent' : 'rgba(143,163,184,0.4)'; c.lineWidth = 3; c.stroke(); c.restore();
-    if (done) check(c, x, 220, 30, 1, C.green); else tx(c, String(i + 1), x, 234, 40, { align: 'center', color: act ? C.bg : C.muted });
-    tx(c, s, x, 310, 26, { w: 700, align: 'center', color: act ? C.ink : done ? C.green : C.muted }); });
+    if (done) check(c, x, 275, 30, 1, C.green); else tx(c, String(i + 1), x, 289, 40, { align: 'center', color: act ? C.bg : C.muted });
+    tx(c, s, x, 365, 26, { w: 700, align: 'center', color: act ? C.ink : done ? C.green : C.muted }); });
   // terminal
-  rise(c, ap(t, B(7), 0.45), 80, c2 => { const X = 50, Y = 380, Wd = 980, Ht = 880; glass(c2, X, Y, Wd, Ht, { fill: 'rgba(5,13,25,0.96)', r: 24 });
+  rise(c, ap(t, B(7), 0.45), 80, c2 => { const X = 50, Y = 400, Wd = 980, Ht = 880; glass(c2, X, Y, Wd, Ht, { fill: 'rgba(5,13,25,0.96)', r: 24 });
     [C.red, C.yellow, C.green].forEach((col, i) => { c2.fillStyle = col; c2.beginPath(); c2.arc(X + 40 + i * 30, Y + 36, 9, 0, 7); c2.fill(); });
     tx(c2, 'Terminal — zsh', 540, Y + 45, 22, { f: MONO, w: 500, align: 'center', color: C.muted }); c2.fillStyle = rgba(C.blue, 0.15); c2.fillRect(X + 2, Y + 70, Wd - 4, 2);
     c2.save(); c2.beginPath(); c2.rect(X + 2, Y + 74, Wd - 4, Ht - 80); c2.clip();

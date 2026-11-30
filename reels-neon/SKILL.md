@@ -13,7 +13,7 @@ description: >-
   cambiar escenas, colores, mascota, voz o música de un reel hecho con esta skill.
 metadata:
   autor: Rubén Tinedo · TinergIA (@rubentinedo.ia)
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Reels neón: reels animados por código
@@ -81,7 +81,7 @@ Pon `guion.txt` en la carpeta. La plantilla trae sus fuentes (Inter y JetBrains 
 Primero mira `plantilla/piezas.demo.js` (`node render.mjs --video piezas.demo.js --every 1`) para ver las piezas genéricas. Después escribe `video.js` con la estructura de `ejemplo/video.ejemplo.js`:
 1. `import` de `neon.js` y de `./timing.js`.
 2. `const { B, kw, WORDS, VOEND } = tiempos(SC)` y `END = VOEND + 3`.
-3. La tabla `T` con los momentos clave, siempre desde la voz: `kw(escena, 'palabra')`, sin tildes y contando escenas desde 0. Si la palabra sale dos veces en la frase, `kw(escena, 'palabra', 2)`. No pongas segundos a mano. Si la consola avisa «kw: … no está tal cual», revisa ese momento.
+3. La tabla `T` con los momentos clave, siempre desde la voz: `kw(escena, 'palabra')`, **sin tildes ni eñes** («enseño» → `'enseno'`) y contando escenas desde 0. Si la palabra sale dos veces en la frase, `kw(escena, 'palabra', 2)`. No pongas segundos a mano. Si la consola avisa «kw: … no está tal cual», revisa ese momento.
 4. Una función por escena, `sX(c, t, K)`, con su titular (`head`) y su pieza central, pensada para lo que dice esa frase. Las recetas están en `references/escenas.md`.
 5. `SCN = [[B(0), s0], [B(1), s1], …]`, `FLASH` y `karaoke(WORDS)`.
 6. El objeto exportado, con `dur`, `images` (todas las rutas que uses), `render` y `sonidos`. En `render`, `marcaAgua(c, '@usuario')` solo con el @ del usuario; si no dio ninguno, no la pongas.
@@ -89,16 +89,18 @@ Primero mira `plantilla/piezas.demo.js` (`node render.mjs --video piezas.demo.js
 8. Los textos de `piezas.demo.js` son de relleno: escribe los tuyos para el tema.
 
 Reglas del estilo (más en `references/estilo.md`):
-- **Zonas de pantalla:**
+- **Zonas de pantalla (diseñas en 1080×1920):**
   - titular entre y = 250 e y = 470;
-  - pieza central entre y 480 y 1400;
-  - **subtítulos en y 1590: deja libre la franja de 1490 a 1660**;
-  - marca de agua en y 1860.
+  - pieza central entre y 480 y 1400, de x 60 a 1020;
+  - nada tuyo por debajo de y 1480.
+  - **Zona segura de Instagram, automática:** Instagram tapa unos 220 px arriba, 340 abajo y 140 a la derecha. `escenas()` encaja todo lo que dibujas en x 60–920 · y 260–1540 (escala 0,82). Los subtítulos (`karaoke`, y 1400) y la marca de agua (y 1505) ya van dentro, y la `firma()` también.
+  - Las fotos a pantalla completa (`cover(c, img, 0, 0, W, H…)`) y `velo()` siguen ocupando todo el lienzo. Si dibujas otro fondo a pantalla completa, hazlo dentro de `lienzo(c, () => …)`.
+  - Solo si el usuario lo pide expresamente, `zonaSegura(false)` al principio de `video.js` vuelve al diseño a sangre.
 - **Animación:** cada escena tiene movimiento continuo (algo que se teclea, llena, recorre o flota) y al menos un «momento» en su palabra clave (píldora, sello, check, destello).
 - **Variedad:** no repitas la misma pieza central dos escenas seguidas. Alterna foto a pantalla completa, número grande, lista, antes/ahora, chat en el móvil, iconos, tarjetas y dibujos propios del tema.
 - **Mascota (si la hay):** como mucho en una de cada dos escenas. Nunca tapa texto ni la franja de subtítulos.
 - **Lo que debe verse:** si algo tiene que verse, que aparezca al menos 1 s antes del cambio de escena.
-- **Gancho (escena 0):** el titular ya está en el primer fotograma, sin esperar a la voz; su píldora o su momento entran antes de 0,6 s. En el resto de escenas, cada palabra clave entra cuando la voz la dice.
+- **Gancho (escena 0):** el titular ya está en el primer fotograma, sin esperar a la voz (con `head()`, usa un inicio negativo: `head(c, t, -0.6, …)`); su píldora o su momento entran antes de 0,6 s. En el resto de escenas, cada palabra clave entra cuando la voz la dice.
 
 ## 7 · Revisión (obligatoria antes del render)
 ```bash
@@ -110,6 +112,8 @@ Abre `contact.jpg` y busca:
 - la mascota tapando algo;
 - escenas vacías;
 - subtítulos sobre una pieza.
+
+**Zona segura de Instagram:** `python3 contact.py stills zona.jpg 6 --zona` dibuja la caja verde x 60–920 · y 260–1540. Ningún texto, mascota ni panel puede salirse de ella en ninguna escena, cierre incluido; solo el fondo y las fotos a pantalla completa.
 
 Para revisar un instante concreto: `node render.mjs --stills 12.3,12.6`; salen en `sueltos/` (`python3 contact.py sueltos sueltos.jpg 4 540`). Corrige y vuelve a mirar. Los errores típicos están en `references/estilo.md`.
 
@@ -123,6 +127,7 @@ Para revisar un instante concreto: `node render.mjs --stills 12.3,12.6`; salen e
   - La música baja sola mientras hay voz.
   - El volumen final queda en −14 LUFS; `build.sh` lo muestra al terminar.
   - Tarda alrededor de 1 minuto por cada minuto de vídeo.
+- **Comprueba que está listo para Instagram:** `build.sh` termina con `ffprobe` y debe decir 1080×1920, H.264 + AAC, `yuv420p` y rango `tv` (no `yuvj420p`), 30 fps, faststart y menos de 90 s.
 
 ## 9 · Entregar
 - Envía el `-movil.mp4` y di dónde está el máster.

@@ -10,6 +10,15 @@ export const C = { bg: '#040B16', ink: '#F8FAFC', muted: '#8FA3B8', faint: 'rgba
 export const paleta = o => Object.assign(C, o);
 export const W = 1080, H = 1920, MONO = '"JetBrains Mono"';
 
+// ---------- zona segura de Instagram ----------
+// Instagram tapa unos 220 px arriba, 340 abajo y 140 a la derecha. Diseñas en 1080×1920 como siempre
+// (titular 250–470, pieza 480–1400, nada por debajo de 1480) y escenas() lo encaja todo en x 60–920 · y 260–1540.
+// Los subtítulos (y 1400) y la marca de agua (y 1505) ya van dentro. Fotos y velos a pantalla completa no se encogen.
+export const ZONA = { on: true, s: 0.82, cx: 490, top: 285, y0: 190 };
+export const zonaSegura = (on = true) => { ZONA.on = on; };                  // zonaSegura(false) → como antes, a sangre
+export function enZona(c, fn) { if (!ZONA.on || ZONA.dentro) return fn(); ZONA.dentro = true; c.save(); c.translate(ZONA.cx - 540 * ZONA.s, ZONA.top - ZONA.y0 * ZONA.s); c.scale(ZONA.s, ZONA.s); try { fn(); } finally { c.restore(); ZONA.dentro = false; } }
+export function lienzo(c, fn) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); fn(); c.restore(); }   // dibuja a pantalla completa, sin la zona
+
 // ---------- utilidades ----------
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const lerp = (a, b, t) => a + (b - a) * t;
@@ -69,11 +78,12 @@ export function pill(c, x, y, s, size, o = {}) { const w = tw(c, s, size, o) + (
   else glass(c, x - w / 2, y - h / 2, w, h, { r: h / 2, gb: 20 });
   c.restore(); tx(c, s, x, y + size * 0.36, size, { ...o, align: 'center', color: o.color || (o.fill === false ? C.ink : C.bg) }); return w; }
 // foto que llena un rectángulo (z = zoom para Ken Burns, ox/oy = desplazamiento, r = esquinas)
-export function cover(c, img, x, y, w, h, z = 1, ox = 0, oy = 0, r = 0) { if (!img) return; const s = Math.max(w / img.width, h / img.height) * z, iw = img.width * s, ih = img.height * s;
+export function cover(c, img, x, y, w, h, ...r) { if (x === 0 && y === 0 && w === W && h === H) lienzo(c, () => cover0(c, img, x, y, w, h, ...r)); else cover0(c, img, x, y, w, h, ...r); }
+function cover0(c, img, x, y, w, h, z = 1, ox = 0, oy = 0, r = 0) { if (!img) return; const s = Math.max(w / img.width, h / img.height) * z, iw = img.width * s, ih = img.height * s;
   c.save(); c.beginPath(); r ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); c.clip(); c.drawImage(img, x + (w - iw) / 2 + ox, y + (h - ih) / 2 + oy, iw, ih); c.restore(); }
 // mascota (PNG recortado): aparece con rebote, flota y tiene halo. o.right: pegada al borde derecho (pose «se asoma»).
 export function mascota(c, K, src, x, y, h, p, t, o = {}) { const img = K.images[src]; if (!img || p <= 0) return; const w = h * img.width / img.height;
-  if (o.right) x = W - w / 2 + 6; const e = o.slide ? 1 : back(p), fl = o.still ? 0 : Math.sin(t * 2.3 + (o.ph || 0)) * 9;
+  if (o.right) x = W - w / 2 + (ZONA.on ? -22 : 6); const e = o.slide ? 1 : back(p), fl = o.still ? 0 : Math.sin(t * 2.3 + (o.ph || 0)) * 9;
   c.save(); c.globalAlpha *= clamp(p * 2); c.translate(x + (o.slide ? (1 - out(p)) * o.slide : 0), y + fl); c.scale(e, e);
   if (!o.noGlow) { const g = c.createRadialGradient(0, h * 0.5, 0, 0, h * 0.5, h * 0.34); g.addColorStop(0, rgba(C.cyan, 0.6)); g.addColorStop(1, rgba(C.cyan, 0)); c.fillStyle = g; c.beginPath(); c.ellipse(0, h * 0.52, h * 0.34, h * 0.09, 0, 0, 7); c.fill(); }
   c.shadowColor = rgba(C.blue, 0.7); c.shadowBlur = 38; c.drawImage(img, -w / 2, -h / 2, w, h); c.restore(); }
@@ -107,14 +117,14 @@ export function fondo(c, t) { c.fillStyle = C.bg; c.fillRect(0, 0, W, H);
   g = c.createRadialGradient(540, 960, 520, 540, 960, 1250); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.6)'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
 // oscurece una foto a pantalla completa para que el texto se lea arriba y abajo
 // centro: oscuridad de la parte central (0,35 por defecto); súbela (0,6–0,7) si la foto tiene zonas claras y hay texto encima.
-export function velo(c, fuerte = 1, centro = 0.35) { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `rgba(4,11,22,${0.9 * fuerte})`); g.addColorStop(0.3, `rgba(4,11,22,${centro * fuerte})`); g.addColorStop(0.62, `rgba(4,11,22,${(centro + 0.05) * fuerte})`); g.addColorStop(1, 'rgba(4,11,22,0.95)'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+export function velo(c, fuerte = 1, centro = 0.35) { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `rgba(4,11,22,${0.9 * fuerte})`); g.addColorStop(0.3, `rgba(4,11,22,${centro * fuerte})`); g.addColorStop(0.62, `rgba(4,11,22,${(centro + 0.05) * fuerte})`); g.addColorStop(1, 'rgba(4,11,22,0.95)'); lienzo(c, () => { c.fillStyle = g; c.fillRect(0, 0, W, H); }); }
 
 // ---------- montaje: una escena por frase, con empuje de zoom al entrar y fundido al salir ----------
 // SCN = [[inicio, fn(c, t, K)], …]  (ordenadas). END = duración total.
-export function escenas(c, t, K, SCN, END) {
+export function escenas(c, t, K, SCN, END) { enZona(c, () => {
   for (let i = 0; i < SCN.length; i++) { const a = SCN[i][0], b = i + 1 < SCN.length ? SCN[i + 1][0] : END + 1; if (t < a || t >= b) continue;
     const lt = t - a, dur = b - a, fin = i + 1 < SCN.length ? 1 - clamp((t - (b - 0.12)) / 0.12) : 1, z = 1 + 0.07 * (1 - out(lt / 0.55)) + 0.025 * Math.min(1, lt / dur);
-    c.save(); c.globalAlpha *= fin; c.translate(540, 960); c.scale(z, z); c.translate(-540, -960); SCN[i][1](c, t, K); c.restore(); } }
+    c.save(); c.globalAlpha *= fin; c.translate(540, 960); c.scale(z, z); c.translate(-540, -960); SCN[i][1](c, t, K); c.restore(); } }); }
 // destello de luz en cada cambio de escena (y donde quieras)
 export function destellos(c, t, times) { for (const tb of times) { const d = t - tb; if (d < -0.1 || d > 0.55) continue; const f = d < 0 ? 1 + d / 0.1 : Math.exp(-d * 7);
   c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(540, 900, 0, 540, 900, 1150); g.addColorStop(0, rgba('#FFFFFF', 0.8 * f)); g.addColorStop(0.25, rgba(C.cyan, 0.5 * f)); g.addColorStop(0.7, rgba(C.bdark, 0.16 * f)); g.addColorStop(1, 'rgba(0,0,0,0)');
@@ -122,7 +132,7 @@ export function destellos(c, t, times) { for (const tb of times) { const d = t -
 
 // ---------- subtítulos karaoke: hasta 3 palabras, la que suena en píldora azul ----------
 export const limpia = w => w.replace(/[.,:;!?¿¡«»"]/g, '');
-export function karaoke(WORDS, o = {}) { const y = o.y ?? 1590, size = o.size ?? 56, maxW = o.maxWords ?? 3, maxC = o.maxChars ?? 17;
+export function karaoke(WORDS, o = {}) { const y = o.y ?? (ZONA.on ? 1400 : 1590), size = o.size ?? 56, maxW = o.maxWords ?? 3, maxC = o.maxChars ?? 17;
   const ch = []; let cur = [];
   WORDS.forEach((w, i) => { cur.push(w); const nx = WORDS[i + 1], len = cur.map(q => limpia(q.w)).join(' ').length;
     if (!nx || /[.,?:!]$/.test(w.w) || cur.length >= maxW || len > maxC || nx.s - w.e > 0.35 || nx.fin !== w.fin) { ch.push(cur); cur = []; } });
@@ -138,7 +148,7 @@ export function karaoke(WORDS, o = {}) { const y = o.y ?? 1590, size = o.size ??
 
 // ---------- firma final: foto, nombre, @usuario, lema y logo ----------
 // f = { foto: 'ruta.png', nombre, usuario, lema, logo: 'ruta.png', logoTexto: 'Fundador de' }
-export function firma(c, t, K, at, f) { const pe = ap(t, at, 0.5); if (pe <= 0) return; const av = f.foto && K.images[f.foto];
+export function firma(c, t, K, at, f) { if (ZONA.on && !ZONA.dentro) return enZona(c, () => firma(c, t, K, at, f)); const pe = ap(t, at, 0.5); if (pe <= 0) return; const av = f.foto && K.images[f.foto];
   c.save(); c.globalAlpha *= pe;
   pop(c, 540, 700, pe, c2 => { c2.save(); c2.shadowColor = C.cyan; c2.shadowBlur = 50; c2.strokeStyle = C.cyan; c2.lineWidth = 8; c2.beginPath(); c2.arc(0, 0, 150, 0, 7); c2.stroke(); c2.restore();
     if (av) { c2.save(); c2.beginPath(); c2.arc(0, 0, 144, 0, 7); c2.clip(); const s = 288 / Math.min(av.width, av.height); c2.drawImage(av, -av.width * s / 2, -av.height * s / 2, av.width * s, av.height * s); c2.restore(); } });
@@ -147,7 +157,7 @@ export function firma(c, t, K, at, f) { const pe = ap(t, at, 0.5); if (pe <= 0) 
   rise(c, ap(t, at + 0.5, 0.45), 30, c2 => { if (f.logoTexto) tx(c2, f.logoTexto, 540, 1290, 28, { w: 500, align: 'center', color: C.muted }); const lg = f.logo && K.images[f.logo];
     if (lg) { const w = 330, h = w * lg.height / lg.width; c2.drawImage(lg, 540 - w / 2, 1320, w, h); } });
   c.restore(); }
-export function marcaAgua(c, s) { if (s) tx(c, s, 540, 1860, 22, { f: MONO, w: 500, align: 'center', color: 'rgba(143,163,184,0.45)' }); }
+export function marcaAgua(c, s) { if (s) tx(c, s, 540, ZONA.on ? 1505 : 1860, 22, { f: MONO, w: 500, align: 'center', color: 'rgba(143,163,184,0.45)' }); }
 
 // =====================================================================================================
 // PIEZAS GENÉRICAS (sirven para cualquier tema; no necesitan mascota ni fotos)
