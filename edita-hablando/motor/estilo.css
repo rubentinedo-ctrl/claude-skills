@@ -1,0 +1,49 @@
+/* Colores del reel: cámbialos desde reel.js con colores({...}) */
+:root{--claro:#22D3EE;--medio:#06B6D4;--fuerte:#0891B2;--tinta:#071A29;--marino:#072B47;--hielo:#EAF5F9;--brillo:#CDF3FA}
+@font-face{font-family:T;src:url(fuentes/Outfit-Black.ttf);font-weight:900}@font-face{font-family:T;src:url(fuentes/Outfit-Bold.ttf);font-weight:700}
+@font-face{font-family:C;src:url(fuentes/Inter-SemiBold.ttf);font-weight:600}@font-face{font-family:C;src:url(fuentes/Inter-Regular.ttf);font-weight:400}
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden;background:var(--tinta)}
+#v,.full{position:absolute;left:0;top:0;width:1080px;height:1920px}#v{overflow:hidden;font-family:C;font-weight:600;color:#fff}
+#cam{position:absolute;inset:0}#cara{position:absolute;visibility:hidden}#sombra{background:var(--tinta);opacity:0}#flash{background:#e9fdff;opacity:0}#atras,#delante{perspective:1500px}
+/* palabras gigantes */
+.gig{position:absolute;left:0;width:1080px;text-align:center;font-family:T;font-weight:900;line-height:1;letter-spacing:-.02em;white-space:nowrap;opacity:0}
+.gig span{display:inline-block;padding:.24em 0 .06em;margin:-.24em 0 -.06em} /* el relleno deja sitio a los acentos: Á É Í Ó Ú Ñ */
+.grad span{background:linear-gradient(180deg,#effeff 21%,var(--claro) 55%,var(--fuerte) 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad.luz span{background:linear-gradient(180deg,#ffffff 26%,#dffcff 58%,#8ff0f5 94%);-webkit-background-clip:text;background-clip:text}.blanco span{color:#fff;text-shadow:0 10px 46px rgba(7,43,71,.55)}
+/* barra donde se escribe la orden */
+.bar{position:absolute;left:70px;width:940px;height:132px;border-radius:66px;background:rgba(255,255,255,.95);box-shadow:0 36px 100px rgba(0,0,0,.5),inset 0 0 0 2px #fff;display:flex;align-items:center;gap:26px;padding:0 18px 0 40px;color:var(--tinta);font-size:41px;letter-spacing:-.01em;opacity:0}
+.bar b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--medio);box-shadow:0 0 0 11px var(--brillo);margin:0 8px 0 4px}.bar span{flex:1;white-space:nowrap;overflow:hidden}
+.bar u{display:inline-block;width:5px;height:46px;border-radius:3px;background:var(--medio);vertical-align:-9px;margin-left:5px}
+.bar em{flex:none;width:96px;height:96px;border-radius:50%;background:var(--marino);display:grid;place-items:center}.bar svg{width:50px;height:50px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+/* fotos que giran */
+.foto{position:absolute;width:200px;height:356px;object-fit:cover;border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 3px rgba(255,255,255,.4);opacity:0}
+/* subtítulos */
+.sub{position:absolute;left:0;width:1080px;text-align:center;font-size:62px;line-height:1;letter-spacing:-.02em;white-space:nowrap;text-shadow:0 4px 26px rgba(0,0,0,.85),0 2px 5px rgba(0,0,0,.6)}
+.sub i{font-style:normal;display:inline-block;margin:0 9px;opacity:0}.sub i.k{color:var(--claro)}
+/* etiquetas tachadas */
+.tac{position:absolute;height:112px;border-radius:34px;padding:0 44px;display:flex;align-items:center;font:700 52px T;background:rgba(7,26,41,.72);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 24px 60px rgba(0,0,0,.45);backdrop-filter:blur(20px);opacity:0;white-space:nowrap}
+.tac s{position:absolute;left:22px;right:22px;top:51px;height:11px;border-radius:6px;background:#FF5A5F;transform-origin:0 50%;text-decoration:none}
+/* lista numerada */
+.pun{position:absolute;left:92px;height:92px;border-radius:46px;padding:0 42px 0 28px;display:flex;align-items:center;gap:20px;background:rgba(255,255,255,.95);color:var(--marino);font-size:41px;box-shadow:0 26px 70px rgba(0,0,0,.45);opacity:0;white-space:nowrap}
+.pun b{color:var(--fuerte);font:700 43px T}.pun i{width:50px;height:50px;border-radius:50%;background:var(--medio);color:#fff;font:700 31px T;display:grid;place-items:center}
+/* tarjeta con frases */
+.hoja{position:absolute;left:110px;width:860px;border-radius:42px;background:linear-gradient(160deg,#fff,var(--hielo));color:var(--marino);padding:30px 40px 22px;box-shadow:0 60px 130px rgba(0,0,0,.6),inset 0 0 0 2px #fff;opacity:0}
+.hoja h2{font:700 48px/1.1 T;letter-spacing:-.02em;margin-bottom:18px}.hoja h2 em{font-style:normal;color:var(--fuerte)}
+.hoja p{position:relative;height:88px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 2px #cfe8f0;display:flex;align-items:center;padding:0 30px;font-size:37px;margin-bottom:12px;white-space:nowrap}
+.hoja p span{border-radius:9px;padding:3px 7px;margin:0 2px;white-space:pre}.hoja .ok{position:absolute;right:18px;width:54px;height:54px;border-radius:27px;background:var(--medio);color:#fff;font-size:27px;display:grid;place-items:center;opacity:0;padding:0}
+/* comentario y firma del cierre */
+.com{position:absolute;left:80px;width:920px;height:158px;border-radius:44px;background:rgba(255,255,255,.96);color:var(--tinta);display:flex;align-items:center;gap:26px;padding:0 40px 0 30px;box-shadow:0 40px 110px rgba(0,0,0,.55);opacity:0}
+.com .av{width:104px;height:104px;border-radius:50%;background:var(--brillo);display:grid;place-items:center;font:700 46px T;color:var(--fuerte)}.com .tx{flex:1;font-size:33px;line-height:1.3;color:#5a7484}.com .tx b{display:block;font:700 56px T;color:var(--tinta);letter-spacing:.01em}.com svg{width:66px;height:66px}
+.fir{position:absolute;left:0;width:1080px;display:flex;justify-content:center;opacity:0}.fir>div{display:flex;align-items:center;gap:22px;height:108px;padding:0 44px 0 34px;border-radius:61px;background:rgba(255,255,255,.96);color:var(--marino);font-size:38px;box-shadow:0 24px 60px rgba(0,0,0,.4)}.fir img{height:76px}
+#caos>*{position:absolute;white-space:nowrap}
+/* portada de revista */
+@font-face{font-family:M;src:url(fuentes/Caveat.woff2);font-weight:400 700}
+.rev{background:transparent;visibility:hidden}.hoj{background:var(--hielo);overflow:hidden;box-shadow:0 0 90px rgba(7,26,41,.5)}.hoj .cir{position:absolute;left:-60px;top:560px;width:1200px;height:1500px;background:var(--medio);border-radius:600px 600px 0 0}.hoj .ray{position:absolute;left:64px;right:64px;top:232px;height:4px;background:var(--marino)}.hoj>b{position:absolute;top:250px;font:600 34px C;color:var(--marino)}.hoj .tit{opacity:1;color:var(--marino);letter-spacing:-.045em}
+.peg{position:absolute;background:#FFD23E;color:#072B47;font:900 92px/1 T;padding:20px 34px 26px;box-shadow:0 18px 40px rgba(0,0,0,.28);white-space:nowrap;visibility:hidden}.peg.osc{background:var(--marino);color:#fff}
+.gar{overflow:visible}
+/* cuadro de diálogo */
+.dia{position:absolute;left:52px;top:1252px;width:916px;height:266px;background:#071A29;visibility:hidden;transform-origin:50% 100%;--dt:50px;clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,900px 0,900px 8px,908px 8px,908px 16px,916px 16px,916px 250px,908px 250px,908px 258px,900px 258px,900px 266px,16px 266px,16px 258px,8px 258px,8px 250px,0 250px)}
+.dia>div{position:absolute;inset:8px;background:#EAFDFF;clip-path:polygon(0 12px,6px 12px,6px 6px,12px 6px,12px 0,888px 0,888px 6px,894px 6px,894px 12px,900px 12px,900px 238px,894px 238px,894px 244px,888px 244px,888px 250px,12px 250px,12px 244px,6px 244px,6px 238px,0 238px)}
+.dia>div::before{content:'';position:absolute;inset:13px;background:var(--marino)}.dia canvas{position:absolute;left:24px;top:28px}.dia p{position:absolute;left:238px;top:36px;right:36px}.dia p b{display:block;font:600 36px C;color:var(--claro);margin-bottom:8px}.dia p span{font:600 var(--dt)/1.2 C;color:#fff;letter-spacing:-.01em}.dia u{text-decoration:none;visibility:hidden}.dia i{position:absolute;right:38px;bottom:34px;width:26px;height:15px;background:#FFD23E;clip-path:polygon(0 0,100% 0,50% 100%)}
+/* tarjeta de texto para las órbitas */
+.foto.txt{display:grid;place-items:center;text-align:center;font:900 46px/1.02 T;color:#fff;padding:14px;background:linear-gradient(160deg,var(--claro),var(--fuerte) 60%,var(--marino))}.foto.txt.b{background:linear-gradient(160deg,#fff,var(--hielo));color:var(--marino)}.foto.txt.c{background:linear-gradient(160deg,#2a5f87,var(--marino));color:#fff}

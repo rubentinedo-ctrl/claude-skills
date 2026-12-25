@@ -12,6 +12,7 @@ Si la skill no aparece en la conversación en la que la instalaste, abre una con
 ## Skills disponibles
 | Skill | Qué hace | Enlace para instalar |
 |---|---|---|
+| **edita-hablando** | Edita un reel tuyo o de tu avatar con frases normales: palabra gigante detrás de la cabeza, videos que giran a tu alrededor, cambio de lugar, videojuego, portada de revista y garabatos. Corta silencios y pone subtítulos, música y efectos. [Guía paso a paso](https://guias.tinergia.com/edita/) | `https://github.com/rubentinedo-ctrl/claude-skills/tree/main/edita-hablando` |
 | **reels-neon** | Reels verticales animados por código en estilo neón, sobre el tema que quieras: voz sincronizada, iconos y gráficos animados, fotos de IA, subtítulos karaoke, música y efectos. | `https://github.com/rubentinedo-ctrl/claude-skills/tree/main/reels-neon` |
 
 ---
