@@ -1,3 +1,4 @@
+# © 2026 Rubén Tinedo · TinergIA · edita-hablando. Gratis para usar; prohibido venderla, revenderla o redistribuirla. Ver LICENCIA.md
 """Te recorta del fondo, calcula el encuadre de las dos cámaras y prepara los fotogramas que usa el reel."""
 import os, shutil, subprocess, time
 from concurrent.futures import ThreadPoolExecutor

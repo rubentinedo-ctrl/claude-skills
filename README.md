@@ -15,6 +15,9 @@ Si la skill no aparece en la conversación en la que la instalaste, abre una con
 | **edita-hablando** | Edita un reel tuyo o de tu avatar con frases normales: palabra gigante detrás de la cabeza, videos que giran a tu alrededor, cambio de lugar, videojuego, portada de revista y garabatos. Corta silencios y pone subtítulos, música y efectos. [Guía paso a paso](https://guias.tinergia.com/edita/) | `https://github.com/rubentinedo-ctrl/claude-skills/tree/main/edita-hablando` |
 | **reels-neon** | Reels verticales animados por código en estilo neón, sobre el tema que quieras: voz sincronizada, iconos y gráficos animados, fotos de IA, subtítulos karaoke, música y efectos. | `https://github.com/rubentinedo-ctrl/claude-skills/tree/main/reels-neon` |
 
+## Licencia
+© 2026 Rubén Tinedo · TinergIA. **edita-hablando** es gratis para usar, también en videos para tus clientes. **No se vende, no se revende, no se entrega a otras personas ni se publica en otro sitio**: para recomendarla, comparte el enlace. Condiciones completas en [edita-hablando/LICENCIA.md](edita-hablando/LICENCIA.md).
+
 ---
 
 ## Para Claude Code: cómo instalar una skill de este repositorio
@@ -43,6 +46,7 @@ Si el usuario te pasa un enlace de este repositorio y te pide instalar una skill
      En Windows sin git, usa `Invoke-WebRequest` y `Expand-Archive` en PowerShell.
 4. **Comprobar.** Debe existir `~/.claude/skills/<skill>/SKILL.md`.
 5. **Requisitos.** Lee la sección «Lo que necesitas» del `README.md` de la skill.
+   - Si la skill trae su propio comando para comprobar e instalar (como `edita-hablando`), usa ese.
    - Comprueba qué tiene ya el equipo, por ejemplo con `node -v`, `ffmpeg -version` y `python3 -c "import numpy, PIL"`.
    - Si falta algo, dile qué es y ofrécete a instalarlo con el gestor de paquetes de su sistema.
    - Si un instalador pide la contraseña del ordenador, la escribe el usuario.

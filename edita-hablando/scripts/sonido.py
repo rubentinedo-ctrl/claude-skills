@@ -1,3 +1,4 @@
+# © 2026 Rubén Tinedo · TinergIA · edita-hablando. Gratis para usar; prohibido venderla, revenderla o redistribuirla. Ver LICENCIA.md
 """Voz + música que baja cuando hablas + efectos, todo sintetizado aquí (no hay sonidos de nadie), a −14 LUFS."""
 import json, os, subprocess, wave
 import numpy as np

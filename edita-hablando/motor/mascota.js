@@ -1,3 +1,4 @@
+// © 2026 Rubén Tinedo · TinergIA · edita-hablando. Gratis para usar; prohibido venderla, revenderla o redistribuirla. Ver LICENCIA.md
 // edita-hablando · mascota. Un robot dibujado cuadro a cuadro (diseño propio). mascota({desde:'claude',saltos:['mira','aquí'],hasta:'sígueme'})
 // ¿Quieres la tuya? Cambia MAS (12 columnas × 12 filas) y PA (los colores de cada letra).
 const MAS=['.....aa.....','.....dd.....','..cccccccc..','.cCccccccce.','.cnnnnnnnne.','.cnwnnnnwne.','.cnwnnnnwne.','.cnnnnnnnne.','.cccccccee..','..cccccee...','..cc....ee..','..nn....nn..'];

@@ -17,4 +17,4 @@ Con foto propia: `luz` = natural, noche, calida, fria, agua, neon o pixel · `ai
 `entra` = pixeles, ola, ventisca, agua, portal o corte · `zoom:[1,1.08]`.
 **Tiene que:** ir en plano `'cerca'`; cada lugar, 1,5–4 s; y la luz, parecida a la del sitio.
 **No puede:** ir en plano `'abierto'` (el motor avisa): si hay una mesa delante se vería cortada. Tampoco hacer pasar por real un viaje que no existió.
-Los seis fondos están dibujados por código para esta skill: se pueden usar en vídeos comerciales.
+Los seis fondos están dibujados por código para esta skill: se pueden usar en videos comerciales.

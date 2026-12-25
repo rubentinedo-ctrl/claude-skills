@@ -1,49 +1,20 @@
 #!/usr/bin/env python3
+# © 2026 Rubén Tinedo · TinergIA · edita-hablando. Gratis para usar; prohibido venderla, revenderla o redistribuirla. Ver LICENCIA.md
 """edita-hablando · un comando por paso.
-  python edita.py comprobar | instalar
-  python edita.py mira   <proyecto> <vídeo> [--idioma es]     palabras con su segundo y propuesta de cortes
+  python edita.py comprobar | instalar | registro             mira tu computadora, pone lo que falta, enseña lo apuntado
+  python edita.py mira   <proyecto> <video> [--idioma es]     palabras con su segundo y propuesta de cortes
   python edita.py corta  <proyecto> ["oído=correcto" …]       aplica trabajo/cortes.json y corrige palabras
   python edita.py recorta <proyecto>                          te separa del fondo
-  python edita.py portadas <proyecto> <carpeta>               saca img/p1.jpg… de tus vídeos o fotos
+  python edita.py portadas <proyecto> <carpeta>               saca img/p1.jpg… de tus videos o fotos
   python edita.py caras  <proyecto>                           hoja de caras para elegir el primer fotograma
   python edita.py hoja   <proyecto> [1.2,3.4,…]               imagen con los momentos clave + comprobaciones
   python edita.py ver    <proyecto>                           vista previa en el navegador
   python edita.py video  <proyecto> [--fino] [--musica ritmo|suave|sin|archivo] [--trozo 6,10.5]
 """
-import argparse, os, platform, shutil, subprocess, sys, webbrowser
+import argparse, os, shutil, subprocess, sys, time, webbrowser
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comun import *
-AQUI = os.path.dirname(os.path.abspath(__file__)); ENV = os.path.join(CASA, 'python'); PY = os.path.join(ENV, 'Scripts', 'python.exe') if os.name == 'nt' else os.path.join(ENV, 'bin', 'python')
-MODELO = dict(nombre='rvm_resnet50_fp32.torchscript', url='https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_resnet50_fp32.torchscript', sha='072adec3c75a1af773ec35d8b595612f8e3472b7a4b8a210684432b493376852', mb=103)
-PIP = ['numpy>=1.26,<3', 'opencv-python-headless>=4.9,<6', 'torch>=2.4,<2.13', 'faster-whisper>=1.1,<2']   # torch 2.13 y posteriores ya no abren el modelo de recorte
-
-# ── equipo ──
-def estado():
-    def hay(c): return shutil.which(c) is not None
-    def mod(m): return os.path.exists(PY) and subprocess.run([PY, '-c', f'import {m}' + ('; torch.jit.load' if m == 'torch' else '')], capture_output=True).returncode == 0
-    node = hay('node') and int((subprocess.run(['node', '-v'], capture_output=True, text=True).stdout.strip().lstrip('v') or '0').split('.')[0]) >= 18
-    chrome = any(os.path.exists(x) for x in ('/Applications/Google Chrome.app', r'C:\Program Files\Google\Chrome\Application\chrome.exe', r'C:\Program Files (x86)\Google\Chrome\Application\chrome.exe', '/usr/bin/google-chrome', '/opt/google/chrome/chrome'))
-    return [('Python 3.10 o más', sys.version_info >= (3, 10), 'https://www.python.org/downloads/'), ('ffmpeg', hay('ffmpeg') and hay('ffprobe'), 'Mac: brew install ffmpeg · Windows: winget install Gyan.FFmpeg'), ('Node 18 o más', node, 'Mac: brew install node · Windows: winget install OpenJS.NodeJS.LTS'),
-            ('Google Chrome', chrome, 'https://www.google.com/chrome/'), ('piezas de Python', all(mod(m) for m in ('numpy', 'cv2', 'torch', 'faster_whisper')), 'instalar'), ('piezas de Node', os.path.isdir(os.path.join(AQUI, 'node_modules', 'playwright-core')), 'instalar'), ('modelo de recorte', os.path.exists(os.path.join(CASA, 'modelos', MODELO['nombre'])), 'instalar')]
-def comprobar():
-    e = estado(); [print(f"  {'✓' if ok else '✗'} {n}" + ('' if ok else f'  → {"lo pone «edita.py instalar»" if c == "instalar" else c}')) for n, ok, c in e]; ok = all(x[1] for x in e); print('✓ Todo listo.' if ok else '✗ Falta lo marcado con ✗.'); return ok
-def instalar():
-    e = estado(); fuera = [(n, c) for n, ok, c in e[:4] if not ok]
-    if fuera: print('Antes instala esto en tu ordenador y vuelve a probar:'); [print(f'  · {n}: {c}') for n, c in fuera]; sys.exit(1)
-    if not e[4][1]:
-        print('· piezas de Python (unos minutos, ~1 GB)…', flush=True)
-        if not os.path.exists(PY): corre([sys.executable, '-m', 'venv', ENV])
-        corre([PY, '-m', 'pip', 'install', '-q', '--upgrade', 'pip']); corre([PY, '-m', 'pip', 'install', '-q', *PIP])
-    if not e[5][1]: print('· piezas de Node…', flush=True); corre(['npm.cmd' if os.name == 'nt' else 'npm', 'install', '--silent', '--no-fund', '--no-audit'], cwd=AQUI)
-    if not e[6][1]: baja_modelo()
-    if not comprobar(): sys.exit(1)
-def baja_modelo():
-    import hashlib, urllib.request
-    d = os.path.join(CASA, 'modelos'); os.makedirs(d, exist_ok=True); f = os.path.join(d, MODELO['nombre']); h = hashlib.sha256(); print(f"· modelo de recorte ({MODELO['mb']} MB) de su página oficial…", flush=True)
-    with urllib.request.urlopen(MODELO['url'], timeout=60) as r, open(f + '.parte', 'wb') as o:
-        while b := r.read(1 << 20): o.write(b); h.update(b)
-    if h.hexdigest() != MODELO['sha']: os.remove(f + '.parte'); para('el modelo no ha llegado bien (la huella no coincide). Vuelve a probar.')
-    os.replace(f + '.parte', f)
+from equipo import AQUI, ENV, PY
 
 # ── proyecto ──
 def prepara(P):
@@ -85,21 +56,29 @@ def video(P, fino, mus, trozo=None):
 
 if __name__ == '__main__':
     a = argparse.ArgumentParser(formatter_class=argparse.RawDescriptionHelpFormatter, description=__doc__); a.add_argument('paso'); a.add_argument('resto', nargs='*'); a.add_argument('--idioma', default='es'); a.add_argument('--fino', action='store_true'); a.add_argument('--musica', default='ritmo'); a.add_argument('--trozo', type=lambda s: tuple(float(x) for x in s.split(','))); o = a.parse_args(); r = o.resto
-    if o.paso == 'comprobar': sys.exit(0 if comprobar() else 1)
-    if o.paso == 'instalar': instalar(); sys.exit()
+    import equipo
+    if o.paso == 'comprobar': sys.exit(0 if equipo.comprobar() else 1)
+    if o.paso == 'instalar': equipo.instalar(); sys.exit()
+    if o.paso == 'registro': print(''.join(open(REGISTRO, encoding='utf-8').readlines()[-int(r[0]) if r else -40:]) if os.path.exists(REGISTRO) else 'Todavía no hay nada apuntado.'); sys.exit()
+    if os.environ.get('EDITA_DENTRO') != '1': equipo.rapido(); os.environ['EDITA_DENTRO'] = '1'
     if os.path.exists(PY) and os.path.realpath(sys.prefix) != os.path.realpath(ENV): sys.exit(subprocess.run([PY, *sys.argv]).returncode)   # sigue con el Python que tiene las piezas
     if not r: para('dime la carpeta del proyecto')
     P = os.path.abspath(r[0]).replace('\\', '/')
     if o.paso != 'mira' and not os.path.exists(f'{P}/trabajo'): para('no encuentro el proyecto ' + P)
-    if o.paso == 'mira':
-        if len(r) < 2 or not os.path.exists(r[1]): para('no encuentro el vídeo')
-        prepara(P); import toma; toma.mira(P, os.path.abspath(r[1]), o.idioma)
-    elif o.paso == 'corta': import toma; toma.corta(P, r[1:])
-    elif o.paso == 'recorta': import recorte; recorte.recorta(P)
-    elif o.paso == 'portadas': import toma; toma.portadas(P, r[1] if len(r) > 1 else para('dime la carpeta'))
-    elif o.paso == 'caras': sonrisas(P)
-    elif o.paso == 'motor': prepara(P); print('✓ motor actualizado')
-    elif o.paso == 'hoja': hoja(P, [float(x) for x in r[1].split(',')] if len(r) > 1 else None)
-    elif o.paso == 'ver': import recorte; recorte.fotogramas(P, info(P)); from pathlib import Path; u = Path(f'{P}/index.html').as_uri() + '#ver'; webbrowser.open(u); print('✓ vista previa: ' + u)
-    elif o.paso == 'video': video(P, o.fino, o.musica, o.trozo)
-    else: para('no conozco ese paso: ' + o.paso)
+    t0 = time.time(); apunta(f'▶ {o.paso} · {P}')
+    try:
+        if o.paso == 'mira':
+            if len(r) < 2 or not os.path.exists(r[1]): para('no encuentro el video')
+            prepara(P); import toma; toma.mira(P, os.path.abspath(r[1]), o.idioma)
+        elif o.paso == 'corta': import toma; toma.corta(P, r[1:])
+        elif o.paso == 'recorta': import recorte; recorte.recorta(P)
+        elif o.paso == 'portadas': import toma; toma.portadas(P, r[1] if len(r) > 1 else para('dime la carpeta'))
+        elif o.paso == 'caras': sonrisas(P)
+        elif o.paso == 'motor': prepara(P); print('✓ motor actualizado')
+        elif o.paso == 'hoja': hoja(P, [float(x) for x in r[1].split(',')] if len(r) > 1 else None)
+        elif o.paso == 'ver': import recorte; recorte.fotogramas(P, info(P)); from pathlib import Path; u = Path(f'{P}/index.html').as_uri() + '#ver'; webbrowser.open(u); print('✓ vista previa: ' + u)
+        elif o.paso == 'video': video(P, o.fino, o.musica, o.trozo)
+        else: para('no conozco ese paso: ' + o.paso)
+    except Exception:
+        import traceback; apunta('✗ ' + traceback.format_exc()[-1500:]); raise
+    apunta(f'✓ {o.paso} ({time.time() - t0:.0f} s)')

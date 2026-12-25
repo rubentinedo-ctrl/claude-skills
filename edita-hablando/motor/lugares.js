@@ -1,3 +1,4 @@
+// © 2026 Rubén Tinedo · TinergIA · edita-hablando. Gratis para usar; prohibido venderla, revenderla o redistribuirla. Ver LICENCIA.md
 // edita-hablando · lugares. Cambia el fondo con su luz, su aire y su transición. lugar('playa',{desde:'en la playa',hasta:'en la nieve'})
 // Con tu foto: lugar({img:'img/oficina.jpg',luz:'natural',entra:'pixeles'},{desde:'oficina'})
 const CATALOGO={

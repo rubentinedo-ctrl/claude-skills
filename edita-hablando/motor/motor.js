@@ -1,3 +1,4 @@
+// © 2026 Rubén Tinedo · TinergIA · edita-hablando. Gratis para usar; prohibido venderla, revenderla o redistribuirla. Ver LICENCIA.md
 // edita-hablando · motor. Pinta el reel para cualquier instante t con pinta(t). Todo se ancla a palabras, nunca a segundos a mano.
 const PAL=window.PALABRAS, W=PAL.palabras, DUR=PAL.dur, FPS=PAL.fps, CAB=PAL.cabeza||490; // CAB: altura de la coronilla en la cámara de cerca
 const $=s=>document.querySelector(s);

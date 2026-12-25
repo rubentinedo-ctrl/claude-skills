@@ -1,3 +1,4 @@
+# © 2026 Rubén Tinedo · TinergIA · edita-hablando. Gratis para usar; prohibido venderla, revenderla o redistribuirla. Ver LICENCIA.md
 """Prepara la toma: la pone en vertical, saca las palabras con su segundo, propone cortes y los aplica."""
 import os, re, shutil, subprocess
 from comun import *
@@ -48,7 +49,7 @@ def detector():
     import cv2; return cv2.FaceDetectorYN.create(os.path.join(SKILL, 'motor', 'cara.onnx'), '', (320, 320), .6)
 
 def _oye(wav, idioma):
-    """Palabras con su segundo. Va en un proceso aparte (OpenCV y Whisper traen las mismas librerías de vídeo y se molestan)."""
+    """Palabras con su segundo. Va en un proceso aparte (OpenCV y Whisper traen las mismas librerías de video y se molestan)."""
     r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'oye.py'), wav, idioma], capture_output=True, text=True, encoding='utf-8', errors='replace')
     if r.returncode: para('Whisper ha fallado:\n' + r.stderr[-600:])
     return json.loads(r.stdout.strip().splitlines()[-1])
@@ -118,8 +119,8 @@ def escribe_palabras(P):
     with open(f'{P}/trabajo/palabras.js', 'w', encoding='utf-8') as f: f.write('window.PALABRAS=' + json.dumps(d, ensure_ascii=False))
 
 def portadas(P, carpeta, n=8):
-    """Saca una imagen vertical de cada vídeo o foto de una carpeta, para que giren a tu alrededor."""
+    """Saca una imagen vertical de cada video o foto de una carpeta, para que giren a tu alrededor."""
     ext = ('.mp4', '.mov', '.m4v', '.jpg', '.jpeg', '.png', '.webp'); l = sorted((os.path.join(carpeta, x) for x in os.listdir(carpeta) if x.lower().endswith(ext) and not x.startswith('.')), key=os.path.getmtime, reverse=True)[:n]
-    if not l: para('no hay vídeos ni fotos en ' + carpeta)
+    if not l: para('no hay videos ni fotos en ' + carpeta)
     os.makedirs(f'{P}/img', exist_ok=True)
     for i, x in enumerate(l): corre(['ffmpeg', '-v', 'error', '-y', *(['-ss', min(1.2, sonda(x)['dur'] / 3)] if x.lower().endswith(ext[:3]) else []), '-i', x, '-frames:v', 1, '-vf', 'scale=520:744:force_original_aspect_ratio=increase:flags=lanczos,crop=520:744', '-update', 1, '-q:v', 3, f'{P}/img/p{i + 1}.jpg']); print(f'  img/p{i + 1}.jpg ← {os.path.basename(x)}')

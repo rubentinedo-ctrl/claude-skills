@@ -1,3 +1,4 @@
+// © 2026 Rubén Tinedo · TinergIA · edita-hablando. Gratis para usar; prohibido venderla, revenderla o redistribuirla. Ver LICENCIA.md
 // edita-hablando · efectos. Cada función añade una pieza al reel. «desde», «hasta» y demás aceptan palabras de la voz ('fondo', 'fondo>', 'que#2') o segundos.
 const FLECHA='<svg viewBox="0 0 24 24"><path d="M12 19V6M6 11l6-6 6 6"/></svg>', VISTO='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 

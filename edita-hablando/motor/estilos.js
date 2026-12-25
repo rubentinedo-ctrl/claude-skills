@@ -1,3 +1,4 @@
+// © 2026 Rubén Tinedo · TinergIA · edita-hablando. Gratis para usar; prohibido venderla, revenderla o redistribuirla. Ver LICENCIA.md
 // edita-hablando · estilos con escena propia: portada de revista, garabato y diálogo de videojuego.
 const PASOS=[]; const pasoEn=t=>{const p=PASOS.find(p=>t>=p.a&&t<p.b);return p?p.n:0}; // en «portada» la figura va a saltitos, como papel recortado
 
