@@ -6,7 +6,7 @@ fotos realistas con IA, subtítulos karaoke, tu voz sincronizada palabra a palab
 Si tienes mascota o logo, puede salir en el reel; si no, no hace falta.
 Todo se genera **por código**: no hay plantillas ni editor de vídeo.
 
-Hecha por **Rubén Tinedo** · [@rubentinedo.ia](https://instagram.com/rubentinedo.ia) · TinergIA.
+Hecha por **Rubén Tinedo** · [@rubentinedo.ia](https://instagram.com/rubentinedo.ia) · TinergIA. Gratis para usar. No se vende ni se publica como propia.
 
 ## Instalación (3 pasos)
 1. Abre **Claude Code**, en la app de escritorio o en la terminal.
@@ -30,7 +30,7 @@ Si no aparece en esa conversación, abre una nueva. Para hacerlo a mano, deja la
 
 En **Windows**, ejecuta los comandos dentro de WSL o Git Bash (`build.sh` es un script de bash).
 
-Al instalarla, Claude revisa qué tienes y te ofrece instalar lo que falte. Si un instalador pide la contraseña del ordenador, la escribes tú.
+No tienes que instalarlo tú: Claude revisa qué tienes, te dice qué falta, te pide permiso y lo instala paso a paso. Si un instalador pide la contraseña de la computadora, la escribes tú.
 
 ## Qué incluye
 - `SKILL.md`: las instrucciones que sigue Claude.
@@ -56,6 +56,6 @@ Si el usuario te pasa este enlace y te pide instalarla:
      ```
    - Sin git: descarga `https://github.com/rubentinedo-ctrl/claude-skills/archive/refs/heads/main.zip`, descomprímelo y copia `claude-skills-main/reels-neon` a la misma ruta.
 3. **Comprueba** que exista `~/.claude/skills/reels-neon/SKILL.md`.
-4. **Revisa los requisitos** de «Lo que necesitas» con `node -v`, `ffmpeg -version` y `python3 -c "import numpy, PIL"`. Si falta algo, dile qué es y ofrécete a instalarlo. Si un instalador pide la contraseña del ordenador, la escribe el usuario.
+4. **Revisa los requisitos** de «Lo que necesitas» con `node -v`, `ffmpeg -version` y `python3 -c "import numpy, PIL"`. Si falta algo, dile qué es, pide permiso **una vez** e instálalo tú, contando cada paso («Paso 1 de 3 · ffmpeg… listo»). Si un instalador pide la contraseña de la computadora, la escribe el usuario. Al final, repite la comprobación y di qué quedó listo.
 5. **Confirma** con **«Skill instalada»** y propón el primer prompt: «hazme un reel sobre…». Si no ves la skill en esta conversación, dile que abra una nueva.
 

@@ -18,6 +18,8 @@ metadata:
 
 # Reels neón: reels animados por código
 
+> Hecha por **Rubén Tinedo · TinergIA** ([@rubentinedo.ia](https://instagram.com/rubentinedo.ia)). No se vende ni se publica como propia.
+
 Conviertes un tema **cualquiera** en un reel de 40–55 s que parece hecho por un estudio de motion graphics.
 `<skill>` es la carpeta de esta skill. Habla en el idioma del usuario y sin jerga.
 
@@ -55,7 +57,11 @@ Escribe `guion.txt` en la carpeta del reel (si aún no existe, haz antes el paso
 Escribe también `STORYBOARD.md` (por línea: la frase y la idea visual concreta de su escena) y enséñaselo. Espera el visto bueno, salvo que haya pedido hacerlo directo.
 
 ## 3 · Montar el proyecto
-**La primera vez, comprueba el equipo:** `node -v` (18 o más), `ffmpeg -version` y `python3 -c "import numpy, PIL"`. Si la voz no viene de ElevenLabs por API (opción B o C de `references/voz.md`), también `whisper --help`. Si falta algo, di qué es y ofrécete a instalarlo con el gestor de paquetes del sistema (en Mac, `brew`). Si un instalador pide la contraseña del ordenador, la escribe el usuario.
+**La primera vez, comprueba el equipo:** `node -v` (18 o más), `ffmpeg -version` y `python3 -c "import numpy, PIL"`. Si la voz no viene de ElevenLabs por API (opción B o C de `references/voz.md`), también `whisper --help`. Si falta algo, no te pares ahí:
+1. Di qué es y para qué sirve, y pide permiso **una sola vez** para instalarlo todo.
+2. Instálalo tú, uno por uno y contando cada paso («Paso 1 de 3 · ffmpeg… listo»). En Mac, `brew install node ffmpeg python@3.12`; en Windows, `winget install OpenJS.NodeJS.LTS`, `Gyan.FFmpeg` y `Python.Python.3.12`; después, `numpy` y `pillow` con pip.
+3. Si hace falta algo que solo puede hacer el usuario (instalar Homebrew o escribir su contraseña), dale el texto exacto y dónde pegarlo. Nunca le pidas la contraseña.
+4. Repite la comprobación. Sigue solo cuando esté todo.
 
 ```bash
 cp -R <skill>/plantilla ./<nombre-del-reel> && cd ./<nombre-del-reel>

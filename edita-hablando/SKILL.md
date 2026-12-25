@@ -9,7 +9,7 @@ metadata:
 
 # Edita hablando
 
-> © 2026 Rubén Tinedo · TinergIA. Gratis para usar. Prohibido venderla, revenderla, entregarla o publicarla como propia: [LICENCIA.md](LICENCIA.md).
+> Hecha por **Rubén Tinedo · TinergIA** ([@rubentinedo.ia](https://instagram.com/rubentinedo.ia)). No se vende ni se publica como propia.
 
 La persona trae una toma hablando a cámara y dice qué quiere ver. Tú escribes un `reel.js` corto en el que **cada
 efecto se ancla a una palabra que se dice**, y el motor lo graba. Nada se coloca a mano por segundos.

@@ -22,8 +22,8 @@ El video se procesa en tu computadora. Claude solo lee el texto de lo que dices 
 ## Grabar una toma que quede bien
 De cintura para arriba, con aire por encima de la cabeza y luz de frente. Ropa de otro color que el fondo. Si hay mesa delante también vale: se ve en el plano abierto y desaparece al cambiar de lugar.
 
-## Licencia
-© 2026 Rubén Tinedo · TinergIA. **Gratis para usar, también en videos para tus clientes. Prohibido venderla, revenderla, entregarla a otras personas o publicarla como tuya.** Si quieres recomendarla, comparte el enlace de esta página. Detalle: [LICENCIA.md](LICENCIA.md).
+## Quién la hizo
+**Rubén Tinedo · TinergIA** ([@rubentinedo.ia](https://instagram.com/rubentinedo.ia)). Gratis para usar. No se vende ni se publica como propia: [LICENCIA.md](LICENCIA.md).
 
 ---
 ### Para Claude Code
